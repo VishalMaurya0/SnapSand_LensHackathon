@@ -1,0 +1,3 @@
+*.png !text !filter !merge !diff
+*.ss_graph !text !filter !merge !diff
+*.lsc !text !filter !merge !diff

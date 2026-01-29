@@ -1,0 +1,46 @@
+studioVersion:
+  major: 5
+  minor: 17
+  patch: 2
+  build: 26011319
+  type: Public
+coreVersion: 340
+clientVersion: 13.70
+updateCheckpoint: 83
+sceneId: 0a1ccb1a-fe88-4fbb-9883-e3af3c75fd99
+metaInfo:
+  hints:
+    []
+  tags:
+    - WINLS25
+    - WSPLS26
+  lensName: SnapSand
+  lensDescriptors:
+    - GEN_AI_ICON
+  lensApplicability:
+    - Front
+    - Back
+  lensClientCompatibilities:
+    - Mobile
+    - Web
+    - CameraKit
+  platformBundlesEnabled: false
+  iconHash: df53360afc17dd9ba8323bacb61727ec
+  videoPreviewHash: 61523a6046fe83f3f4141e67dd457acc
+  fromTemplateName: Default
+  fromTemplateUrl: Lens Studio 5.17.2.26011319
+  activationCamera: Front
+  sourceMapEnabled: false
+  usingMinClientVersions: false
+  androidMinClientVersion:
+    major: 0
+    minor: 0
+    patch: 0
+    build: 0
+  iOSMinClientVersion:
+    major: 0
+    minor: 0
+    patch: 0
+    build: 0
+  documentId: f3d524c5-ac07-44a7-b03a-e07d591396ec
+  originalDocumentId: f3d524c5-ac07-44a7-b03a-e07d591396ec

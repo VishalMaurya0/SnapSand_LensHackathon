@@ -1,0 +1,28 @@
+- !<Material/21c989f1-0dc0-4933-99e6-2138c6d4766a>
+  PackagePath: ""
+  PassesInfo:
+    - !<own> 72dd4ad2-677a-41a9-bd9b-0f85389f6a08
+- !<PassInfo/72dd4ad2-677a-41a9-bd9b-0f85389f6a08>
+  CachedProperties:
+    []
+  DepthWrite: true
+  DepthTest: true
+  DepthFunction: LessEqual
+  TwoSided: false
+  ColorMask: {x: false, y: false, z: false, w: false}
+  CullMode: Back
+  PolygonOffset: {x: 0.000000, y: 0.000000}
+  FrustumCulling: Auto
+  FrustumCullPad: 0.000000
+  InstanceCount: 1
+  Defines:
+    []
+  BlendMode: Disabled
+  Properties:
+    Port_FinalColor_N004:
+      typeIdx: 5
+      value: {x: 1.000000, y: 1.000000, z: 1.000000, w: 1.000000}
+    PreviewEnabled:
+      typeIdx: 0
+      value: 0
+  Pass: !<reference> c2c025af-32f4-45c7-a431-765927424f91

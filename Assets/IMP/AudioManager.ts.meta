@@ -1,0 +1,53 @@
+- !<AssetImportMetadata/bb3cbe9a-1864-4f2b-9e0f-365d3c145e2e>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 41056591-d185-4062-a5d6-3f4efc64d58b
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 41056591-d185-4062-a5d6-3f4efc64d58b
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> de8ec000-5046-4439-b84a-4f34a7432d7b
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/de8ec000-5046-4439-b84a-4f34a7432d7b>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 7f1dad6e-31d6-4799-8d64-fbb0085600e9
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    clear: false
+    combo: false
+    gameOver: false
+    sandFall: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - combo: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      clear: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      sandFall: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      gameOver: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input Asset.AudioTrackAsset combo
+    - // @input Asset.AudioTrackAsset clear
+    - // @input Asset.AudioTrackAsset sandFall
+    - // @input Asset.AudioTrackAsset gameOver

@@ -1,0 +1,68 @@
+- !<AssetImportMetadata/c9d01bac-762e-4a39-88bd-ccadf2c43943>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 087eda76-e665-4aea-a36f-9a8cb43e22e8
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 087eda76-e665-4aea-a36f-9a8cb43e22e8
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 6fc6c00e-39dc-4c1a-ac04-c660a20f9add
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/6fc6c00e-39dc-4c1a-ac04-c660a20f9add>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  ComponentUid: 5a4aaebb-2f4f-4adf-84ee-5099fa184956
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    comboLine: false
+    comboText: false
+    gameOverText: false
+    headBinding: false
+    lineImage: false
+    scoreText: false
+    sensitivity: false
+    startPanel: false
+    targetImage: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - headBinding: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      sensitivity: !<float> 3.000000
+      scoreText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      gameOverText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      comboText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      startPanel: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      lineImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      comboLine: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      targetImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - // @input SceneObject headBinding
+    - // @input float sensitivity = 3
+    - // @input Component.Text scoreText
+    - // @input Component.Text gameOverText
+    - // @input Component.Text comboText
+    - // @input Component.Image startPanel
+    - // @input Component.Image lineImage
+    - // @input Component.Image comboLine
+    - // @input Component.Image targetImage
