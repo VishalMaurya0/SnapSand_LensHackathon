@@ -81,7 +81,7 @@ export class AudioManager extends BaseScriptComponent {
 
     playClear() {
         const a = this.clearAudios[this.clearIndex];
-        a.volume = 0.7 + Math.random() * 0.15;
+        a.volume = 0.8 + Math.random() * 0.15;
         a.play(1);
 
         this.clearIndex = (this.clearIndex + 1) % this.clearAudios.length;

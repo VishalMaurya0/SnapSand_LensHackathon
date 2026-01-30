@@ -26,6 +26,9 @@
   ExportUid: 00000000-0000-0000-0000-000000000000
   PackagePolicy: CanBeUnpacked
   ScriptInputsHidden:
+    Leaderboard: false
+    LineClearedText: false
+    TotalComboText: false
     comboLine: false
     comboText: false
     gameOverText: false
@@ -44,7 +47,8 @@
   Attachments:
     []
   DefaultScriptInputs:
-    - headBinding: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+    - Leaderboard: !<MappingBased.AssignableType> 00000000-0000-0000-0000-000000000000
+      headBinding: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
       sensitivity: !<float> 3.000000
       scoreText: !<reference.Text> 00000000-0000-0000-0000-000000000000
       gameOverText: !<reference.Text> 00000000-0000-0000-0000-000000000000
@@ -52,11 +56,14 @@
       startPanel: !<reference.Image> 00000000-0000-0000-0000-000000000000
       lineImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
       comboLine: !<reference.Image> 00000000-0000-0000-0000-000000000000
+      TotalComboText: !<reference.Text> 00000000-0000-0000-0000-000000000000
+      LineClearedText: !<reference.Text> 00000000-0000-0000-0000-000000000000
       targetImage: !<reference.Image> 00000000-0000-0000-0000-000000000000
   ScriptTypes:
     -
       {}
   InputLines:
+    - // @input AssignableType Leaderboard
     - // @input SceneObject headBinding
     - // @input float sensitivity = 3
     - // @input Component.Text scoreText
@@ -65,4 +72,6 @@
     - // @input Component.Image startPanel
     - // @input Component.Image lineImage
     - // @input Component.Image comboLine
+    - // @input Component.Text TotalComboText
+    - // @input Component.Text LineClearedText
     - // @input Component.Image targetImage

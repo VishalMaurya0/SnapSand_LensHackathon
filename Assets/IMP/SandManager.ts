@@ -1,6 +1,9 @@
 @component
 export class SandManager extends BaseScriptComponent {
     ///Head movement
+    // @input
+    @input Leaderboard: any;
+    // private leaderboard: any;
     @input
     headBinding: SceneObject;
     @input
@@ -17,16 +20,27 @@ export class SandManager extends BaseScriptComponent {
     lineImage: Image;
     @input
     comboLine: Image;
+
+    //gameover stats
+    @input
+    TotalComboText: Text;
+    @input
+    LineClearedText: Text;
+
     moveTimer: number = 0;
     moveDelay: number = 0.1;
     sandFallAudioTime = 0.02;
     lineClearCheckTime: number = 0.5;
     textureUpdateTimer: number = 0;
     textureUpdateInterval: number = 1/30; // ~60 FPS
+    startTimer: number = -1;
 
 
     score: number = 0;
     combo: number = 0;
+    maxCombo: number = 0;
+    totalCombos: number = 0;
+    LineCleared: number = 0;
     comboTime: number = 15;
     gameOver: boolean = false;
 
@@ -36,6 +50,7 @@ export class SandManager extends BaseScriptComponent {
     BLOCK_SIZE: number = 7;
     blockSpawnHeight: number = 5;
     gameOverLine: number = 115;
+    // gameOverLine: number = 15;
 
     currentBlock: Block | null = null;
     noOfBlocks: number = 0;
@@ -81,6 +96,15 @@ export class SandManager extends BaseScriptComponent {
     onAwake() {
         this.grid = new Grid(this.width, this.height);
         
+        // this.leaderboard = this.leaderboardObject.getComponent("LeaderboardComponent" as any);
+
+        if (!this.Leaderboard) {
+            print("ERROR: LeaderboardComponent not found on object");
+        } else {
+            print("Leaderboard ready");
+        }
+
+        
         // this.MarkGameOverLine();
         this.gameOverText.enabled = false;
         this.comboText.enabled = false;
@@ -117,11 +141,15 @@ export class SandManager extends BaseScriptComponent {
             const touchX = e.getTouchPosition().x;
             if (!this.start)
             {
-                this.start = true;
-                let child = this.startPanel.getSceneObject();
-                child.destroy();
-                this.SpawnTetrisBlock();
+                this.startTimer = 0;
+                let obj = this.startPanel.getSceneObject();
+                obj.getChild(0).getComponent("Text").text = "Starting...";
+                // obj.getTransform().setLocalScale(new vec3(1.1,1.1,1.1));
+                // child.destroy();
+                // this.SpawnTetrisBlock();
             }
+
+            if (this.gameOver) return;
             // normalize 0–1
             // const nx = touchX / global.scene.getViewportSize().x;
 
@@ -173,14 +201,31 @@ export class SandManager extends BaseScriptComponent {
     sandFallAudioTimer: number = 0;
     onUpdate() 
     {
+        const dt = getDeltaTime();
+
+
+        if (this.startTimer >= 0)
+            this.startTimer += dt;
+        if (this.startTimer > 1.5)
+        {
+            this.startTimer = -1;
+            this.start = true;
+            let child = this.startPanel.getSceneObject();
+            child.destroy();
+            this.SpawnTetrisBlock();
+
+        }
+
+
+
         if (this.gameOver || !this.start) return;
 
         
-        const dt = getDeltaTime();
         this.blockSpeedTimer -= dt;
         this.lineClearCheckTimer -= dt;
         this.sandFallAudioTimer -= dt;
         this.textureUpdateTimer -= dt;
+
 
         if (this.blockSpeedTimer <= 0)
         {
@@ -341,7 +386,7 @@ export class SandManager extends BaseScriptComponent {
     }
 
 
-    breakPerFrame: number = 35; 
+    breakPerFrame: number = 45; 
     cachedBreakableCells: Sand[] = [];
     ClearAnimation()
     {
@@ -394,16 +439,23 @@ export class SandManager extends BaseScriptComponent {
                 }
             }
         }
+
+        this.LineCleared++;
         
         
         if (this.comboTimer > 0) {
             this.combo++;
+            this.totalCombos++;
             print("Combo added to: " + this.combo);
             (global as any).AudioManager.playCombo(this.combo);
         } else {
             this.combo = 1;
             print("Combo reset");
         }
+        if (this.combo > this.maxCombo) {
+            this.maxCombo = this.combo - 1;
+        }
+
         this.score += Math.pow(2, this.combo) * 1000;
         this.comboTimer = this.comboTime;
 
@@ -1087,8 +1139,26 @@ export class SandManager extends BaseScriptComponent {
     TriggerGameOver() {
         print("Game Over!");
         this.gameOver = true;
+        this.gameOverText.getSceneObject().enabled = true;
         this.gameOverText.enabled = true;
         this.gameOverText.text = "Game Over!\nScore: " + this.score;
+        
+        this.Leaderboard.submitScore(
+            this.score,
+            (userRecord) => {
+                print("Score submitted! Rank: " + userRecord.globalExactRank);
+            },
+            (status) => {
+                print("Leaderboard error: " + status);
+            }
+        );
+
+        // this.TotalComboText.enabled = true;
+        this.TotalComboText.text = "You hit " + this.totalCombos + " combos! and \n" + this.maxCombo + " combos Back To Back!";
+        
+        // this.LineClearedText.enabled = true;
+        this.LineClearedText.text = "Lines Cleared: " + this.LineCleared;
+
         (global as any).AudioManager.playGameOver();
                     
     }

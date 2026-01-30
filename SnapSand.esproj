@@ -10,10 +10,9 @@ updateCheckpoint: 83
 sceneId: 0a1ccb1a-fe88-4fbb-9883-e3af3c75fd99
 metaInfo:
   hints:
-    []
+    - lens_hint_tap
   tags:
     - WINLS25
-    - WSPLS26
   lensName: SnapSand
   lensDescriptors:
     - GEN_AI_ICON
@@ -26,7 +25,7 @@ metaInfo:
     - CameraKit
   platformBundlesEnabled: false
   iconHash: df53360afc17dd9ba8323bacb61727ec
-  videoPreviewHash: 61523a6046fe83f3f4141e67dd457acc
+  videoPreviewHash: b52fea4b9d8a043d75778141c50a216e
   fromTemplateName: Default
   fromTemplateUrl: Lens Studio 5.17.2.26011319
   activationCamera: Front
